@@ -1,0 +1,232 @@
+.login-content {
+  --background: #f4f7fc;
+}
+
+.login-container {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 18px;
+}
+
+.login-logo {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.login-logo-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 20px;
+  background: #155eef;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 32px;
+}
+
+.login-logo h1 {
+  color: #155eef;
+  font-size: 29px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.login-logo p {
+  color: #718096;
+  margin-top: 7px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  border-radius: 20px;
+  padding: 25px 20px;
+  box-shadow: 0 8px 30px rgba(30, 60, 100, 0.08);
+}
+
+.login-card h2 {
+  color: #172b4d;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.login-subtitle {
+  color: #718096;
+  text-align: center;
+  font-size: 14px;
+  margin: 10px 0 22px;
+}
+
+.login-segment {
+  margin-bottom: 25px;
+  --background: #f0f4fa;
+  border-radius: 12px;
+}
+
+.login-segment ion-segment-button {
+  --indicator-color: #155eef;
+  --color: #64748b;
+  --color-checked: white;
+  min-height: 55px;
+  font-size: 12px;
+}
+
+.login-form h3 {
+  color: #172b4d;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.login-field {
+  margin-bottom: 18px;
+}
+
+.login-field ion-text {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.login-field ion-input {
+  --background: #f5f7fb;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --color: #172b4d;
+  border: 1px solid #e0e6ef;
+  border-radius: 10px;
+  min-height: 48px;
+}
+
+.login-field ion-input ion-icon {
+  color: #718096;
+  margin-right: 8px;
+}
+
+.login-button {
+  margin-top: 25px;
+  --background: #155eef;
+  --border-radius: 10px;
+  height: 48px;
+  font-weight: 700;
+}
+
+.login-register {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #718096;
+}
+
+.login-register span {
+  color: #155eef;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.institutional-note {
+  text-align: center;
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 18px;
+}
+
+.login-footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+
+
+.login-button {
+  --color: #ffffff;
+  --background: #2563eb;
+  --border-radius: 10px;
+
+  font-weight: 600;
+}
+
+.institutional-note {
+  background: #eff6ff;
+  color: #475569;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+
+  padding: 14px;
+  margin-top: 20px;
+
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* CONTENEDOR DEL SELECTOR */
+
+.login-segment {
+  background: #e8eef6;
+  border-radius: 14px;
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+/* BOTONES SIN SELECCIONAR */
+
+.login-segment ion-segment-button {
+  --background: transparent;
+  --background-checked: #2563eb;
+  --background-hover: #dbeafe;
+
+  --color: #475569;
+  --color-checked: #ffffff;
+  --color-hover: #1d4ed8;
+
+  --indicator-color: transparent;
+  --indicator-box-shadow: none;
+  --border-radius: 10px;
+
+  min-height: 70px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 3px;
+}
+
+/* BOTÓN SELECCIONADO */
+
+.login-segment ion-segment-button.segment-button-checked {
+  background: #2563eb;
+  border-radius: 10px;
+  color: #ffffff;
+}
+
+/* ICONOS */
+
+.login-segment ion-icon {
+  font-size: 25px;
+  margin-bottom: 6px;
+  color: inherit;
+}
+
+/* TEXTO */
+
+.login-segment ion-label {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: inherit;
+}
+
+/* TRANSICIÓN */
+
+.login-segment ion-segment-button::part(native) {
+  transition: background 0.2s ease, color 0.2s ease;
+}
