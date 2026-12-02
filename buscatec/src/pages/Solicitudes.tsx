@@ -26,6 +26,9 @@ import {
   checkmarkCircleOutline,
   closeCircleOutline,
   cubeOutline,
+  locationOutline,
+mapOutline,
+trashOutline,
   documentTextOutline
 } from 'ionicons/icons';
 
@@ -45,12 +48,19 @@ interface Solicitud {
   estado: string;
   observaciones: string | null;
   created_at: string;
+  situacion_hallazgo: string | null;
+ubicacion_hallazgo: string | null;
+latitud: number | string | null;
+longitud: number | string | null;
+precision_gps: number | string | null;
 
   objeto: {
     id: number;
     nombre: string;
     ubicacion: string;
     imagen: string | null;
+    latitud?: number | string | null;
+longitud?: number | string | null;
   };
 
   usuario: {
@@ -167,56 +177,153 @@ const Solicitudes: React.FC = () => {
     }
   };
 
-  // Confirmar la entrega
-  const confirmarEntrega = async (id: number) => {
+  const eliminarSolicitud = async (id: number) => {
 
-    if (procesando) return;
+  if (procesando) return;
 
-    const confirmar = window.confirm(
-      '¿Confirmas que el objeto fue entregado a su propietario?'
+  const confirmar = window.confirm(
+    '¿Deseas eliminar permanentemente esta solicitud rechazada?'
+  );
+
+  if (!confirmar) return;
+
+  setProcesando(true);
+
+  try {
+
+    await obtenerCsrf();
+
+    const respuesta = await peticionWeb(
+      `/api/solicitudes/${id}`,
+      {
+        method: 'DELETE'
+      }
     );
 
-    if (!confirmar) return;
+    const datos = await respuesta.json();
 
-    setProcesando(true);
+    if (!respuesta.ok) {
 
-    try {
-
-      await obtenerCsrf();
-
-      const respuesta = await peticionWeb(
-        `/api/solicitudes/${id}/entregar`,
-        {
-          method: 'PUT'
-        }
+      mostrarMensaje(
+        datos.mensaje ||
+        datos.message ||
+        'No se pudo eliminar la solicitud.'
       );
 
-      const datos = await respuesta.json();
-
-      if (!respuesta.ok) {
-        mostrarMensaje(
-          datos.mensaje ||
-          datos.message ||
-          'No se pudo confirmar la entrega.'
-        );
-        return;
-      }
-
-      mostrarMensaje('¡Entrega confirmada correctamente!');
-
-      await cargarSolicitudes();
-
-    } catch (error) {
-
-      console.error(error);
-      mostrarMensaje('Error al confirmar la entrega.');
-
-    } finally {
-
-      setProcesando(false);
-
+      return;
     }
-  };
+
+    setSolicitudes((anteriores) =>
+      anteriores.filter((s) => s.id !== id)
+    );
+
+    mostrarMensaje(
+      'Solicitud eliminada correctamente.'
+    );
+
+  } catch (error) {
+
+    console.error(error);
+
+    mostrarMensaje(
+      'Error al eliminar la solicitud.'
+    );
+
+  } finally {
+
+    setProcesando(false);
+
+  }
+};
+
+  const confirmarEntrega = async (id: number) => {
+
+  if (procesando) return;
+
+  const propiedadVerificada = window.confirm(
+    '¿Comprobaste que la persona es la verdadera propietaria del objeto?'
+  );
+
+  if (!propiedadVerificada) return;
+
+  const entregaConfirmada = window.confirm(
+    '¿El objeto ya fue entregado físicamente a su propietario?'
+  );
+
+  if (!entregaConfirmada) return;
+
+  const observaciones = window.prompt(
+    'Describe cómo se verificó la propiedad y se realizó la entrega:'
+  );
+
+  if (observaciones === null) return;
+
+  if (observaciones.trim().length < 10) {
+
+    mostrarMensaje(
+      'Escribe al menos 10 caracteres en las observaciones.'
+    );
+
+    return;
+  }
+
+  setProcesando(true);
+
+  try {
+
+    await obtenerCsrf();
+
+    const respuesta = await peticionWeb(
+      `/api/solicitudes/${id}/entregar`,
+      {
+        method: 'PUT',
+
+        body: JSON.stringify({
+
+          propiedad_verificada: true,
+
+          entrega_confirmada: true,
+
+          observaciones_entrega:
+            observaciones.trim()
+
+        })
+      }
+    );
+
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+
+      mostrarMensaje(
+        datos.mensaje ||
+        datos.message ||
+        'No se pudo confirmar la entrega.'
+      );
+
+      return;
+    }
+
+    mostrarMensaje(
+      '¡Objeto entregado correctamente!'
+    );
+
+    await cargarSolicitudes();
+
+  } catch (error) {
+
+    console.error(error);
+
+    mostrarMensaje(
+      'Error al confirmar la entrega.'
+    );
+
+  } finally {
+
+    setProcesando(false);
+
+  }
+};
 
   // Filtrar por estado
   const solicitudesFiltradas = solicitudes.filter(
@@ -394,9 +501,69 @@ const Solicitudes: React.FC = () => {
                     </p>
 
                     <p>
-                      <strong>Ubicación:</strong>{' '}
-                      {solicitud.objeto.ubicacion}
-                    </p>
+  <strong>Ubicación original:</strong>{' '}
+  {solicitud.objeto.ubicacion}
+</p>
+
+{solicitud.situacion_hallazgo && (
+  <p>
+    <strong>Situación del hallazgo:</strong>{' '}
+    {solicitud.situacion_hallazgo}
+  </p>
+)}
+
+{solicitud.ubicacion_hallazgo && (
+  <p>
+    <strong>Lugar donde fue encontrado:</strong>{' '}
+    {solicitud.ubicacion_hallazgo}
+  </p>
+)}
+
+{solicitud.latitud != null &&
+ solicitud.longitud != null && (
+
+  <div className="solicitud-gps">
+
+    <h3>
+      <IonIcon icon={locationOutline} />
+      {' '}Ubicación GPS del hallazgo
+    </h3>
+
+    <p>
+      <strong>Latitud:</strong>{' '}
+      {Number(solicitud.latitud).toFixed(6)}
+    </p>
+
+    <p>
+      <strong>Longitud:</strong>{' '}
+      {Number(solicitud.longitud).toFixed(6)}
+    </p>
+
+    {solicitud.precision_gps != null && (
+      <p>
+        <strong>Precisión:</strong>{' '}
+        {Number(solicitud.precision_gps).toFixed(1)} m
+      </p>
+    )}
+
+    <IonButton
+      expand="block"
+      fill="outline"
+      onClick={() => window.open(
+        `https://www.google.com/maps/search/?api=1&query=${solicitud.latitud},${solicitud.longitud}`,
+        '_blank',
+        'noopener,noreferrer'
+      )}
+    >
+      <IonIcon slot="start" icon={mapOutline} />
+
+      Ver ubicación en Google Maps
+
+    </IonButton>
+
+  </div>
+
+)}
 
                     <div className="solicitud-descripcion">
 
@@ -481,6 +648,29 @@ const Solicitudes: React.FC = () => {
                       </IonButton>
 
                     )}
+
+                    {solicitud.estado === 'Rechazada' && (
+
+  <IonButton
+    expand="block"
+    fill="outline"
+    color="danger"
+    disabled={procesando}
+    onClick={() =>
+      eliminarSolicitud(solicitud.id)
+    }
+  >
+
+    <IonIcon
+      slot="start"
+      icon={trashOutline}
+    />
+
+    Eliminar solicitud
+
+  </IonButton>
+
+)}
 
                   </IonCardContent>
 

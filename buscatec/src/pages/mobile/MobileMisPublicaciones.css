@@ -1,0 +1,148 @@
+.mis-publicaciones-content {
+  --background: #f1f5f9;
+}
+
+.mis-publicaciones-container {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+
+.mis-publicaciones-container h1 {
+  color: #1e293b;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.mis-publicaciones-container > p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.mis-publicaciones-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.mis-publicaciones-stats div {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.mis-publicaciones-stats strong {
+  color: #2563eb;
+  font-size: 30px;
+}
+
+.mis-publicaciones-stats span {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.mis-publicaciones-container ion-segment {
+  --background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.mis-publicaciones-container ion-segment-button {
+  --color: #64748b;
+  --color-checked: white;
+  --indicator-color: #2563eb;
+  font-size: 11px;
+  text-transform: none;
+}
+
+.mi-publicacion-card {
+  margin: 20px 0;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.mi-publicacion-imagen {
+  height: 200px;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mi-publicacion-imagen ion-img {
+  width: 100%;
+  height: 100%;
+}
+
+.mi-publicacion-imagen ion-img::part(image) {
+  object-fit: contain;
+}
+
+.mi-publicacion-imagen ion-icon {
+  font-size: 45px;
+  color: #94a3b8;
+}
+
+.mi-publicacion-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mi-publicacion-card ion-card-title {
+  color: #1e293b;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.mi-publicacion-card ion-card-content {
+  color: #475569;
+  line-height: 1.6;
+}
+
+.mi-publicacion-card p {
+  margin-bottom: 12px;
+}
+
+.mi-publicacion-resumen {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.mi-publicacion-resumen span {
+  font-size: 12px;
+}
+
+.mi-publicacion-card ion-button {
+  --border-radius: 10px;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.mis-publicaciones-empty {
+  text-align: center;
+  padding: 45px 15px;
+  color: #64748b;
+}
+
+.mis-publicaciones-empty ion-icon {
+  font-size: 45px;
+  color: #94a3b8;
+}

@@ -1,0 +1,96 @@
+.orientacion-container {
+  padding: 20px;
+  border-radius: 16px;
+  background: #f8fafc;
+  color: #1e293b;
+  text-align: center;
+}
+
+.orientacion-container h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.orientacion-circulo {
+  width: 190px;
+  height: 190px;
+
+  border: 8px solid #dbeafe;
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 25px auto;
+}
+
+.orientacion-flecha {
+  font-size: 110px;
+  line-height: 1;
+  color: #2563eb;
+  transform-origin: center;
+}
+
+.orientacion-grados {
+  font-size: 32px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.orientacion-ejes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.orientacion-ejes div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  background: #ffffff;
+  padding: 15px 5px;
+  border-radius: 12px;
+}
+
+.orientacion-ejes strong {
+  color: #2563eb;
+  font-size: 20px;
+}
+
+.orientacion-ejes span {
+  font-size: 12px;
+}
+
+.orientacion-distancia {
+  margin: 20px 0;
+  padding: 20px;
+  background: #eff6ff;
+  border-radius: 14px;
+}
+
+.orientacion-distancia > ion-icon {
+  font-size: 35px;
+  color: #2563eb;
+}
+
+.orientacion-distancia strong {
+  display: block;
+  font-size: 28px;
+  color: #1d4ed8;
+  margin: 15px 0;
+}
+
+.orientacion-container ion-button {
+  --border-radius: 10px;
+  text-transform: none;
+}
+
+.orientacion-container small {
+  color: #64748b;
+  line-height: 1.6;
+}

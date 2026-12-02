@@ -21,6 +21,9 @@ class Objeto extends Model
     'estado',
     'imagen',
     'fecha_suceso',
+    'latitud',
+'longitud',
+'precision_gps',
 ];
 
     protected $casts = [

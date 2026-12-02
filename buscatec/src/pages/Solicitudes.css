@@ -122,4 +122,26 @@
     font-size: 23px;
   }
 
+  .solicitud-gps {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 15px 0;
+  color: #1e293b;
+}
+
+.solicitud-gps h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.solicitud-gps ion-icon {
+  vertical-align: middle;
+}
+
+.solicitud-gps p {
+  margin: 10px 0;
+}
 }

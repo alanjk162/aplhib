@@ -33,65 +33,147 @@ class SolicitudController extends Controller
         );
     }
 
-    // CREAR UNA SOLICITUD
-    public function store(Request $request)
-    {
-        $usuario = $request->user();
+ // CREAR UNA SOLICITUD
+public function store(Request $request)
+{
+    $usuario = $request->user();
 
-        if ($usuario->role !== 'usuario') {
+    // Verificar permisos
+    if ($usuario->role !== 'usuario') {
+        return response()->json([
+            'mensaje' => 'Solo los usuarios normales pueden enviar solicitudes.'
+        ], 403);
+    }
+
+    // VALIDAR DATOS
+    $datos = $request->validate([
+        'objeto_id' => 'required|exists:objetos,id',
+
+        'descripcion' => 'required|string|min:10|max:2000',
+
+        'situacion_hallazgo' => 'nullable|in:En posesion,Localizado,Entregado a seguridad',
+
+        'ubicacion_hallazgo' => 'nullable|string|max:255',
+
+        'latitud' => 'nullable|numeric|between:-90,90|required_with:longitud,precision_gps',
+
+        'longitud' => 'nullable|numeric|between:-180,180|required_with:latitud,precision_gps',
+
+        'precision_gps' => 'nullable|numeric|min:0|max:100000',
+    ]);
+
+    return DB::transaction(function () use ($datos, $usuario) {
+
+        $objeto = Objeto::lockForUpdate()
+            ->findOrFail($datos['objeto_id']);
+
+        // Impedir solicitudes sobre publicaciones propias
+        if ((int) $objeto->user_id === (int) $usuario->id) {
+
             return response()->json([
-                'mensaje' => 'Solo los usuarios normales pueden enviar solicitudes.'
-            ], 403);
+                'mensaje' => 'No puedes solicitar tu propia publicación.'
+            ], 422);
+
         }
 
-        $datos = $request->validate([
-            'objeto_id' => 'required|exists:objetos,id',
-            'descripcion' => 'required|string|min:10|max:2000',
-        ]);
-
-        return DB::transaction(function () use ($datos, $usuario) {
-
-            $objeto = Objeto::lockForUpdate()
-                ->findOrFail($datos['objeto_id']);
-
-            // Impedir solicitudes de objetos entregados
-            if ($objeto->estado === 'Entregado') {
-                return response()->json([
-                    'mensaje' => 'Este objeto ya fue entregado.'
-                ], 422);
-            }
-
-            // Impedir solicitudes duplicadas
-            $existe = Solicitud::where('objeto_id', $objeto->id)
-                ->where('user_id', $usuario->id)
-                ->whereIn('estado', ['Pendiente', 'Aprobada'])
-                ->exists();
-
-            if ($existe) {
-                return response()->json([
-                    'mensaje' => 'Ya tienes una solicitud activa para este objeto.'
-                ], 422);
-            }
-
-            // Determinar automáticamente el tipo de solicitud
-            $tipo = $objeto->tipo === 'Encontrado'
-                ? 'Reclamacion'
-                : 'Avistamiento';
-
-            $solicitud = Solicitud::create([
-                'objeto_id' => $objeto->id,
-                'user_id' => $usuario->id,
-                'tipo' => $tipo,
-                'descripcion' => $datos['descripcion'],
-                'estado' => 'Pendiente',
-            ]);
+        // Impedir solicitudes de objetos entregados
+        if ($objeto->estado === 'Entregado') {
 
             return response()->json([
-                'mensaje' => 'Solicitud enviada correctamente.',
-                'solicitud' => $solicitud,
-            ], 201);
-        });
-    }
+                'mensaje' => 'Este objeto ya fue entregado.'
+            ], 422);
+
+        }
+
+        // Impedir solicitudes duplicadas
+        $existe = Solicitud::where('objeto_id', $objeto->id)
+            ->where('user_id', $usuario->id)
+            ->whereIn('estado', ['Pendiente', 'Aprobada'])
+            ->exists();
+
+        if ($existe) {
+
+            return response()->json([
+                'mensaje' => 'Ya tienes una solicitud activa para este objeto.'
+            ], 422);
+
+        }
+
+        // Determinar si es hallazgo o reclamación
+        $esHallazgo = $objeto->tipo === 'Perdido';
+
+        $tipo = $esHallazgo
+            ? 'Avistamiento'
+            : 'Reclamacion';
+
+        // Validar información adicional del hallazgo
+        if ($esHallazgo) {
+
+            if (empty($datos['situacion_hallazgo'])) {
+
+                return response()->json([
+                    'mensaje' => 'Indica qué ocurrió con el objeto.'
+                ], 422);
+
+            }
+
+            if (empty(trim($datos['ubicacion_hallazgo'] ?? ''))) {
+
+                return response()->json([
+                    'mensaje' => 'Indica dónde encontraste el objeto.'
+                ], 422);
+
+            }
+
+        }
+
+        // Guardar solicitud en MariaDB
+        $solicitud = Solicitud::create([
+
+            'objeto_id' => $objeto->id,
+
+            'user_id' => $usuario->id,
+
+            'tipo' => $tipo,
+
+            'descripcion' => $datos['descripcion'],
+
+            'situacion_hallazgo' => $esHallazgo
+                ? $datos['situacion_hallazgo']
+                : null,
+
+            'ubicacion_hallazgo' => $esHallazgo
+                ? $datos['ubicacion_hallazgo']
+                : null,
+
+            'latitud' => $esHallazgo
+                ? ($datos['latitud'] ?? null)
+                : null,
+
+            'longitud' => $esHallazgo
+                ? ($datos['longitud'] ?? null)
+                : null,
+
+            'precision_gps' => $esHallazgo
+                ? ($datos['precision_gps'] ?? null)
+                : null,
+
+            'estado' => 'Pendiente',
+
+        ]);
+
+        return response()->json([
+
+            'mensaje' => $esHallazgo
+                ? 'Hallazgo reportado correctamente.'
+                : 'Solicitud de propiedad enviada correctamente.',
+
+            'solicitud' => $solicitud,
+
+        ], 201);
+
+    });
+}
 
     // APROBAR O RECHAZAR SOLICITUDES
     public function revisar(
@@ -162,55 +244,151 @@ class SolicitudController extends Controller
         });
     }
 
-    // CONFIRMAR LA ENTREGA DEL OBJETO
     public function entregar(
-        Request $request,
-        Solicitud $solicitud
+    Request $request,
+    Solicitud $solicitud
+) {
+    $usuario = $request->user();
+
+    // Verificar permisos
+    if (!in_array(
+        $usuario->role,
+        ['verificador', 'admin'],
+        true
+    )) {
+        return response()->json([
+            'mensaje' => 'No tienes permisos para confirmar entregas.'
+        ], 403);
+    }
+
+    $datos = $request->validate([
+        'propiedad_verificada' => 'required|accepted',
+        'entrega_confirmada' => 'required|accepted',
+        'observaciones_entrega' => 'required|string|min:10|max:2000',
+    ]);
+
+    return DB::transaction(function () use (
+        $solicitud,
+        $usuario,
+        $datos
     ) {
-        if (!in_array($request->user()->role, ['verificador', 'admin'], true)) {
+
+        $objeto = Objeto::lockForUpdate()
+            ->findOrFail($solicitud->objeto_id);
+
+        $solicitud = Solicitud::lockForUpdate()
+            ->findOrFail($solicitud->id);
+
+        // Comprobar estados
+        if (
+            $solicitud->estado !== 'Aprobada' ||
+            $objeto->estado === 'Entregado'
+        ) {
             return response()->json([
-                'mensaje' => 'No tienes permisos para confirmar entregas.'
-            ], 403);
+                'mensaje' => 'No se puede completar esta entrega.'
+            ], 422);
         }
 
-        return DB::transaction(function () use ($solicitud) {
+        // Determinar quién recibe el objeto
+        if ($objeto->tipo === 'Perdido') {
 
-            $objeto = Objeto::lockForUpdate()
-                ->findOrFail($solicitud->objeto_id);
+            // El propietario es quien reportó la pérdida,
+            // una vez verificada su propiedad
+            $receptorId = $objeto->user_id;
 
-            $solicitud = Solicitud::lockForUpdate()
-                ->findOrFail($solicitud->id);
+        } else {
 
-            if (
-                $solicitud->estado !== 'Aprobada' ||
-                $objeto->estado === 'Entregado'
-            ) {
-                return response()->json([
-                    'mensaje' => 'No se puede completar esta entrega.'
-                ], 422);
-            }
+            // El propietario es quien realizó la reclamación,
+            // una vez verificada su propiedad
+            $receptorId = $solicitud->user_id;
 
-            // Completar solicitud
-            $solicitud->update([
-                'estado' => 'Completada',
+        }
+
+        // Registrar la entrega
+        $solicitud->update([
+
+            'estado' => 'Completada',
+
+            'fecha_entrega' => now(),
+
+            'receptor_id' => $receptorId,
+
+            'responsable_entrega_id' => $usuario->id,
+
+            'observaciones_entrega' =>
+                $datos['observaciones_entrega'],
+
+        ]);
+
+        // Actualizar el estado del objeto
+        $objeto->update([
+            'estado' => 'Entregado',
+        ]);
+
+        // Cerrar otras solicitudes pendientes
+        Solicitud::where('objeto_id', $objeto->id)
+            ->where('id', '!=', $solicitud->id)
+            ->where('estado', 'Pendiente')
+            ->update([
+
+                'estado' => 'Rechazada',
+
+                'observaciones' =>
+                    'El objeto ya fue entregado a su propietario.',
+
+                'verificador_id' => $usuario->id,
+
+                'fecha_revision' => now(),
+
             ]);
 
-            // Marcar objeto como entregado
-            $objeto->update([
-                'estado' => 'Entregado',
-            ]);
+        return response()->json([
 
-            // Rechazar otras solicitudes pendientes
-            Solicitud::where('objeto_id', $objeto->id)
-                ->where('estado', 'Pendiente')
-                ->update([
-                    'estado' => 'Rechazada',
-                    'observaciones' => 'El objeto ya fue entregado.',
-                ]);
+            'mensaje' => 'Objeto entregado correctamente.',
 
-            return response()->json([
-                'mensaje' => 'Entrega confirmada correctamente.',
-            ]);
-        });
+            'solicitud' => $solicitud->load([
+                'receptor:id,name',
+                'responsableEntrega:id,name',
+            ]),
+
+        ]);
+
+    });
+}
+
+public function destroy(
+    Request $request,
+    Solicitud $solicitud
+) {
+    // Solo administradores y verificadores
+    if (!in_array(
+        $request->user()->role,
+        ['verificador', 'admin'],
+        true
+    )) {
+        return response()->json([
+            'mensaje' => 'No tienes permisos para eliminar solicitudes.'
+        ], 403);
     }
+
+    return DB::transaction(function () use ($solicitud) {
+
+        $solicitud = Solicitud::lockForUpdate()
+            ->findOrFail($solicitud->id);
+
+        // Solo eliminar solicitudes rechazadas
+        if ($solicitud->estado !== 'Rechazada') {
+            return response()->json([
+                'mensaje' => 'Solo puedes eliminar solicitudes rechazadas.'
+            ], 422);
+        }
+
+        $solicitud->delete();
+
+        return response()->json([
+            'mensaje' => 'Solicitud eliminada correctamente.'
+        ]);
+
+    });
+}
 }

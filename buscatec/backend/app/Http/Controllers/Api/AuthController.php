@@ -25,6 +25,8 @@ class AuthController extends Controller
     'password' => Hash::make($datos['password']),
 ]);
 
+$usuario->refresh();
+
         $token = $usuario->createToken('buscatec-mobile')->plainTextToken;
 
         return response()->json([
@@ -34,30 +36,43 @@ class AuthController extends Controller
         ], 201);
     }
 
-    // Iniciar sesión
     public function login(Request $request)
-    {
-        $datos = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string',
-        ]);
+{
+    $datos = $request->validate([
+        'email' => 'required|email',
+        'password' => 'required|string',
+    ]);
 
-        $usuario = User::where('email', $datos['email'])->first();
+    $usuario = User::where('email', $datos['email'])->first();
 
-        if (!$usuario || !Hash::check($datos['password'], $usuario->password)) {
-            throw ValidationException::withMessages([
-                'email' => ['Correo o contraseña incorrectos.'],
-            ]);
-        }
-
-        $token = $usuario->createToken('buscatec-mobile')->plainTextToken;
-
-        return response()->json([
-            'message' => 'Inicio de sesión exitoso',
-            'user' => $usuario,
-            'token' => $token,
+    // Comprobar las credenciales
+    if (
+        !$usuario ||
+        !Hash::check($datos['password'], $usuario->password)
+    ) {
+        throw ValidationException::withMessages([
+            'email' => ['Correo o contraseña incorrectos.'],
         ]);
     }
+
+    // Solo permitir usuarios normales
+    if ($usuario->role !== 'usuario') {
+        return response()->json([
+            'message' => 'Esta aplicación es exclusiva para estudiantes.'
+        ], 403);
+    }
+
+    // Generar token de autenticación móvil
+    $token = $usuario->createToken(
+        'buscatec-mobile'
+    )->plainTextToken;
+
+    return response()->json([
+        'message' => 'Inicio de sesión exitoso',
+        'user' => $usuario,
+        'token' => $token,
+    ]);
+}
 
     // Obtener usuario autenticado
     public function me(Request $request)

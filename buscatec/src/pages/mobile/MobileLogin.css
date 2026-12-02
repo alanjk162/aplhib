@@ -1,0 +1,83 @@
+.mobile-register {
+  margin-top: 22px;
+  text-align: center;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 15px;
+}
+
+.mobile-register p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.mobile-register ion-button {
+  --color: #2563eb;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: none;
+}
+
+.login-field ion-icon {
+  font-size: 20px;
+  color: #64748b;
+}
+
+/* FORMULARIO DE HALLAZGO */
+
+.hallazgo-form {
+  margin-bottom: 20px;
+}
+
+.hallazgo-form h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 20px 0 12px;
+}
+
+.hallazgo-form ion-item {
+  --background: transparent;
+  --padding-start: 10px;
+}
+
+.hallazgo-form ion-input {
+  margin-top: 20px;
+  --border-radius: 10px;
+}
+
+.gps-container {
+  background: #eff6ff;
+  color: #1e293b;
+  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+  padding: 15px;
+  margin: 20px 0;
+}
+
+.gps-container h3 {
+  color: #1d4ed8;
+  margin-top: 0;
+}
+
+.gps-container p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.gps-success {
+  background: #dcfce7;
+  color: #166534;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+.gps-success ion-icon {
+  font-size: 25px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.gps-success p {
+  margin: 8px 0;
+}

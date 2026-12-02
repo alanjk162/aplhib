@@ -1,0 +1,238 @@
+/* FONDO PRINCIPAL */
+
+.mobile-home-content {
+  --background: #f1f5f9;
+}
+
+/* ENCABEZADO */
+
+.mobile-toolbar {
+  --background: #2563eb;
+  --color: #ffffff;
+}
+
+.mobile-toolbar ion-title {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* BIENVENIDA */
+
+.mobile-hero {
+  padding: 28px 22px;
+  background: linear-gradient(
+    135deg,
+    #1d4ed8,
+    #3b82f6
+  );
+  color: #ffffff;
+  border-radius: 0 0 25px 25px;
+}
+
+.mobile-hero span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #dbeafe;
+}
+
+.mobile-hero h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.mobile-hero p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.mobile-hero ion-button {
+  --border-radius: 12px;
+  text-transform: none;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+/* BUSCADOR */
+
+.mobile-search {
+  padding: 20px 15px;
+}
+
+.mobile-search h2,
+.mobile-objects h2 {
+  color: #1e293b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.mobile-search ion-searchbar {
+  --background: #ffffff;
+  --border-radius: 12px;
+  --color: #1e293b;
+  --placeholder-color: #64748b;
+  padding: 5px 0;
+}
+
+.mobile-categories {
+  display: flex;
+  overflow-x: auto;
+  gap: 5px;
+  padding: 10px 0;
+}
+
+.mobile-categories ion-chip {
+  flex-shrink: 0;
+}
+
+/* OBJETOS */
+
+.mobile-objects {
+  padding: 0 15px 25px;
+}
+
+.mobile-object-card {
+  margin: 15px 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* FOTOGRAFÍAS */
+
+.mobile-image-container {
+  height: 220px;
+  width: 100%;
+  background: #e2e8f0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mobile-object-image {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.mobile-object-image::part(image) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mobile-no-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #64748b;
+  gap: 10px;
+}
+
+.mobile-no-image ion-icon {
+  font-size: 45px;
+}
+
+/* INFORMACIÓN DEL OBJETO */
+
+.mobile-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.mobile-card-top span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.mobile-object-card ion-card-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.mobile-object-card ion-card-content {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.mobile-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #2563eb;
+  margin: 15px 0;
+}
+
+.mobile-object-card small {
+  color: #64748b;
+}
+
+.mobile-object-card ion-button {
+  margin-top: 18px;
+  --border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.mobile-own-post {
+  text-align: center;
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+.mobile-review {
+  color: #92400e;
+  background: #fef3c7;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+/* LISTA VACÍA */
+
+.mobile-empty {
+  text-align: center;
+  color: #64748b;
+  padding: 45px 10px;
+}
+
+.mobile-empty ion-icon {
+  font-size: 50px;
+  color: #94a3b8;
+}
+
+/* ADAPTACIÓN A TABLETAS */
+
+@media (min-width: 768px) {
+  .mobile-search,
+  .mobile-objects {
+    max-width: 650px;
+    margin: auto;
+  }
+}
+
+.gps-container .buscatec-mapa {
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  margin: 15px 0;
+  z-index: 0;
+}
+
+.gps-container .leaflet-container {
+  font-family: inherit;
+}

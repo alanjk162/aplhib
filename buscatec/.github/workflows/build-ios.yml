@@ -1,0 +1,79 @@
+name: Generar IPA BUSCATEC
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    runs-on: macos-26
+    timeout-minutes: 30
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar React
+        env:
+          VITE_API_URL: ${{ vars.API_URL }}
+        run: |
+          test -n "$VITE_API_URL"
+          npm run build
+
+      - name: Preparar iOS
+        run: |
+          if [ ! -d ios ]; then
+            npx cap add ios
+          fi
+          npx cap sync ios
+
+      - name: Configurar permisos iOS
+        run: |
+          PLIST="ios/App/App/Info.plist"
+
+          /usr/libexec/PlistBuddy \
+            -c "Add :NSLocationWhenInUseUsageDescription string BUSCATEC necesita tu ubicacion para reportar objetos." "$PLIST" || true
+
+          /usr/libexec/PlistBuddy \
+            -c "Add :NSMotionUsageDescription string BUSCATEC utiliza los sensores de movimiento." "$PLIST" || true
+
+          /usr/libexec/PlistBuddy \
+            -c "Add :NSLocalNetworkUsageDescription string BUSCATEC necesita acceder al servidor local." "$PLIST" || true
+
+      - name: Compilar aplicacion iOS
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Generar IPA
+        run: |
+          mkdir -p Payload
+
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+
+          zip -qr BUSCATEC.ipa Payload
+
+      - name: Publicar IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: BUSCATEC-iOS
+          path: BUSCATEC.ipa
+          retention-days: 3

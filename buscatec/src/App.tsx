@@ -23,12 +23,19 @@ import Solicitudes from './pages/Solicitudes';
 import { useEffect, useState } from 'react';
 import { recuperarSesion, useUsuario } from './auth/session';
 import { IonSpinner } from '@ionic/react';
+import MobileLogin from './pages/mobile/MobileLogin';
+import MobileHome from './pages/mobile/MobileHome';
+import MobilePublicar from './pages/mobile/MobilePublicar';
+import MobileSolicitudes from './pages/mobile/MobileSolicitudes';
+import { obtenerTokenMovil } from './auth/mobileApi';
+import { Capacitor } from '@capacitor/core';
+import MobileMisPublicaciones from './pages/mobile/MobileMisPublicaciones';
 
 setupIonicReact();
 
 const App: React.FC = () => {
   const usuario = useUsuario();
-
+  const esAplicacionMovil = Capacitor.isNativePlatform();
   const [cargandoSesion, setCargandoSesion] = useState(true);
 
   useEffect(() => {
@@ -79,10 +86,11 @@ const App: React.FC = () => {
             element={<Login />}
           />
 
-          <Route
+         <Route
   path="/home"
   element={
-    usuario ? (
+    usuario &&
+    ['verificador', 'admin'].includes(usuario.role) ? (
       <Home />
     ) : (
       <Navigate to="/login" replace />
@@ -90,26 +98,94 @@ const App: React.FC = () => {
   }
 />
 
-
-          <Route
-            path="/"
-            element={<Navigate to="/login" replace />}
-          />
-
-          <Route
+{/* Solicitudes de administradores y verificadores */}
+<Route
   path="/solicitudes"
   element={
-    usuario && ['verificador', 'admin'].includes(usuario.role) ? (
+    usuario &&
+    ['verificador', 'admin'].includes(usuario.role) ? (
       <Solicitudes />
     ) : (
       <Navigate to="/login" replace />
     )
   }
 />
+
+<Route
+  path="/mobile/mis-publicaciones"
+  element={
+    usuario?.role === 'usuario' && obtenerTokenMovil() ? (
+      <MobileMisPublicaciones />
+    ) : (
+      <Navigate to="/mobile/login" replace />
+    )
+  }
+/>
+
           <Route
-            path="*"
-            element={<Navigate to="/login" replace />}
-          />
+  path="/"
+  element={
+    <Navigate
+      to={esAplicacionMovil ? '/mobile/login' : '/login'}
+      replace
+    />
+  }
+/>
+
+          {/* Inicio de sesión móvil */}
+<Route
+  path="/mobile/login"
+  element={
+    usuario?.role === 'usuario' && obtenerTokenMovil() ? (
+      <Navigate to="/mobile/home" replace />
+    ) : (
+      <MobileLogin />
+    )
+  }
+/>
+
+{/* Pantalla principal móvil */}
+<Route
+  path="/mobile/home"
+  element={
+    usuario?.role === 'usuario' && obtenerTokenMovil() ? (
+      <MobileHome />
+    ) : (
+      <Navigate to="/mobile/login" replace />
+    )
+  }
+/>
+
+<Route
+  path="/mobile/publicar"
+  element={
+    usuario?.role === 'usuario' && obtenerTokenMovil() ? (
+      <MobilePublicar />
+    ) : (
+      <Navigate to="/mobile/login" replace />
+    )
+  }
+/>
+
+<Route
+  path="/mobile/solicitudes"
+  element={
+    usuario?.role === 'usuario' && obtenerTokenMovil() ? (
+      <MobileSolicitudes />
+    ) : (
+      <Navigate to="/mobile/login" replace />
+    )
+  }
+/>
+          <Route
+  path="*"
+  element={
+    <Navigate
+      to={esAplicacionMovil ? '/mobile/login' : '/login'}
+      replace
+    />
+  }
+/>
 
         </IonRouterOutlet>
       </IonReactRouter>

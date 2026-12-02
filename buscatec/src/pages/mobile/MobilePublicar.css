@@ -1,0 +1,229 @@
+.mobile-publicar-content {
+  --background: #f1f5f9;
+}
+
+.mobile-publicar-container {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+
+.mobile-publicar-container h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.mobile-publicar-container p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.mobile-publicar-form {
+  background: #ffffff;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.mobile-publicar-form h3 {
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 15px 0;
+}
+
+.mobile-publicar-form ion-input,
+.mobile-publicar-form ion-textarea,
+.mobile-publicar-form ion-select {
+  --background: #ffffff;
+  --color: #1e293b;
+  --border-color: #cbd5e1;
+  --border-radius: 10px;
+
+  margin-top: 20px;
+}
+
+.mobile-publicar-form ion-segment {
+  --background: #eff6ff;
+  border-radius: 10px;
+}
+
+.mobile-publicar-form ion-segment-button {
+  --color: #64748b;
+  --color-checked: #ffffff;
+  --indicator-color: #2563eb;
+
+  font-size: 11px;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.mobile-publicar-form ion-button,
+.mobile-coincidencias ion-button {
+  --border-radius: 10px;
+  margin-top: 20px;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.mobile-upload {
+  border: 2px dashed #93c5fd;
+  border-radius: 14px;
+  background: #eff6ff;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px 15px;
+  gap: 10px;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.mobile-upload ion-icon {
+  font-size: 45px;
+}
+
+.mobile-upload span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.mobile-preview {
+  padding: 10px;
+  border-radius: 12px;
+  background: #f1f5f9;
+}
+
+.mobile-preview ion-img {
+  height: 230px;
+}
+
+.mobile-preview ion-img::part(image) {
+  object-fit: contain;
+}
+
+.mobile-coincidencias {
+  margin-top: 25px;
+  padding: 20px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 15px;
+}
+
+.mobile-coincidencias h2 {
+  font-size: 20px;
+  color: #92400e;
+  font-weight: 700;
+}
+
+.mobile-coincidencias ion-card {
+  margin: 15px 0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.mobile-coincidencias ion-card h2 {
+  color: #1e293b;
+  margin-top: 12px;
+}
+
+.publicar-gps {
+  margin-top: 20px;
+  padding: 16px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+}
+
+.publicar-gps h3 {
+  color: #1d4ed8;
+}
+
+.publicar-gps-success {
+  background: #dcfce7;
+  color: #166534;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+.publicar-gps-success ion-icon {
+  font-size: 25px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.publicar-gps-success p {
+  color: #166534;
+  font-size: 13px;
+}
+
+.sensor-movimiento {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+
+  margin: 20px 15px 0;
+  padding: 16px;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.sensor-movimiento > ion-icon {
+  font-size: 30px;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.sensor-movimiento-info {
+  flex: 1;
+}
+
+.sensor-movimiento-info strong {
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.sensor-movimiento-info p {
+  color: #64748b;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.sensor-movimiento ion-toggle {
+  --track-background-checked: #2563eb;
+}
+
+.buscatec-mapa {
+  width: 100%;
+  height: 320px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  margin: 15px 0;
+  z-index: 0;
+}
+
+.publicar-gps {
+  padding: 15px;
+  background: #eff6ff;
+  border-radius: 14px;
+}
+
+.publicar-gps h3 {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.leaflet-container {
+  font-family: inherit;
+}

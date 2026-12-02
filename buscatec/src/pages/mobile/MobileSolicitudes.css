@@ -1,0 +1,165 @@
+.mobile-solicitudes-content {
+  --background: #f1f5f9;
+}
+
+.mobile-solicitudes-container {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+
+.mobile-solicitudes-container h1 {
+  color: #1e293b;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.mobile-solicitudes-subtitle {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ESTADÍSTICAS */
+
+.mobile-solicitudes-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.mobile-solicitud-stat {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.mobile-solicitud-stat ion-icon {
+  font-size: 30px;
+}
+
+.mobile-solicitud-stat strong {
+  color: #1e293b;
+  font-size: 28px;
+}
+
+.mobile-solicitud-stat span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* FILTROS */
+
+.mobile-solicitudes-container ion-segment {
+  --background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.mobile-solicitudes-container ion-segment-button {
+  --color: #64748b;
+  --color-checked: #ffffff;
+  --indicator-color: #2563eb;
+
+  text-transform: none;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* TARJETAS */
+
+.mobile-solicitud-card {
+  margin: 20px 0;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.mobile-solicitud-card ion-card-title {
+  color: #1e293b;
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.mobile-solicitud-card ion-card-content {
+  color: #475569;
+  line-height: 1.6;
+}
+
+.mobile-solicitud-card ion-card-content p {
+  margin-bottom: 10px;
+}
+
+/* ESTADO */
+
+.mobile-solicitud-status {
+  background: #f1f5f9;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 15px 0;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-solicitud-status ion-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.mobile-solicitud-status p {
+  margin: 0 !important;
+}
+
+/* INFORMACIÓN */
+
+.mobile-solicitud-description,
+.mobile-solicitud-observaciones {
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.mobile-solicitud-description {
+  background: #f8fafc;
+}
+
+.mobile-solicitud-observaciones {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+}
+
+.mobile-solicitud-description p,
+.mobile-solicitud-observaciones p {
+  margin-top: 8px;
+}
+
+/* PANTALLA VACÍA */
+
+.mobile-solicitudes-empty {
+  text-align: center;
+  color: #64748b;
+  padding: 50px 10px;
+}
+
+.mobile-solicitudes-empty ion-icon {
+  font-size: 60px;
+  color: #94a3b8;
+}
+
+.mobile-solicitudes-empty ion-button {
+  --border-radius: 10px;
+  text-transform: none;
+  margin-top: 15px;
+}
