@@ -36,6 +36,7 @@ import {
   logOutOutline,
   createOutline,
   clipboardOutline,
+  chatbubblesOutline,
   trashOutline
 } from 'ionicons/icons';
 import './Home.css';
@@ -417,24 +418,66 @@ const cerrarSesion = async () => {
       <IonHeader>
   <IonToolbar className="admin-toolbar">
 
-    <IonTitle>BUSCATEC</IonTitle>
+   <IonTitle>BUSCATEC</IonTitle>
 
-    <IonButtons slot="end">
+<IonButtons slot="end">
 
-      {usuario && ['verificador', 'admin'].includes(usuario.role) && (
-  <IonButton
-    className="requests-button"
-    onClick={() => navigate('/solicitudes')}
-  >
-    <IonIcon
-      slot="start"
-      icon={clipboardOutline}
-    />
+  {/* SOLICITUDES */}
 
-    Solicitudes
+  {usuario && ['verificador', 'admin'].includes(usuario.role) && (
 
-  </IonButton>
-)}
+    <IonButton
+      className="requests-button"
+      onClick={() => navigate('/solicitudes')}
+    >
+      <IonIcon
+        slot="start"
+        icon={clipboardOutline}
+      />
+
+      Solicitudes
+
+    </IonButton>
+
+  )}
+
+  {/* PUBLICACIONES PENDIENTES */}
+
+  {usuario?.role === 'admin' && (
+
+    <IonButton
+      className="requests-button"
+      onClick={() =>
+        navigate('/publicaciones-pendientes')
+      }
+    >
+
+      Publicaciones pendientes
+
+    </IonButton>
+
+  )}
+
+  {/* MENSAJES */}
+
+  {usuario && ['admin', 'verificador'].includes(usuario.role) && (
+
+    <IonButton
+      className="requests-button"
+      onClick={() => navigate('/chat')}
+    >
+
+      <IonIcon
+        slot="start"
+        icon={chatbubblesOutline}
+      />
+
+      Mensajes
+
+    </IonButton>
+
+  )}
+
 
       <span className="admin-user">
         {usuario?.name}

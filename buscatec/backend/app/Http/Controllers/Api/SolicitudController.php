@@ -197,6 +197,13 @@ public function store(Request $request)
 
             $objeto = Objeto::lockForUpdate()
                 ->findOrFail($solicitud->objeto_id);
+                if ($objeto->estado_aprobacion !== 'Aprobada') {
+
+    return response()->json([
+        'mensaje' => 'Esta publicación todavía no está disponible.'
+    ], 422);
+
+}
 
             $solicitud = Solicitud::lockForUpdate()
                 ->findOrFail($solicitud->id);

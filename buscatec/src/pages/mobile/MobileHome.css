@@ -236,3 +236,56 @@
 .gps-container .leaflet-container {
   font-family: inherit;
 }
+
+.solicitud-mapa {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 16px 0;
+}
+
+.solicitud-mapa h3 {
+  color: #172033;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.solicitud-mapa-texto {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.solicitud-mapa .buscatec-mapa {
+  height: 270px;
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 12px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ubicacion-no-disponible {
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+}
+
+.boton-mensajes {
+  --background: #eff6ff;
+  --background-hover: #dbeafe;
+  --color: #1d4ed8;
+  --border-color: #2563eb;
+  --border-radius: 12px;
+
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.boton-mensajes ion-icon {
+  font-size: 22px;
+}

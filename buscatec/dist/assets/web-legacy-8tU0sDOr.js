@@ -1,1 +1,0 @@
-(function(){System.register([`./index-legacy-Qk-kCXJz.js`],function(e,t){var n;return{setters:[function(e){n=e.t}],execute:function(){e(`MotionWeb`,class extends n{constructor(){super(),this.registerWindowListener(`devicemotion`,`accel`),this.registerWindowListener(`deviceorientation`,`orientation`)}})}}})})();

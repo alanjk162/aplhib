@@ -30,6 +30,8 @@ import MobileSolicitudes from './pages/mobile/MobileSolicitudes';
 import { obtenerTokenMovil } from './auth/mobileApi';
 import { Capacitor } from '@capacitor/core';
 import MobileMisPublicaciones from './pages/mobile/MobileMisPublicaciones';
+import PublicacionesPendientes from './pages/PublicacionesPendientes';
+import Chat from './pages/Chat';
 
 setupIonicReact();
 
@@ -98,6 +100,29 @@ const App: React.FC = () => {
   }
 />
 
+{/* CHAT WEB */}
+
+<Route
+  path="/chat"
+  element={
+    usuario &&
+    ['admin', 'verificador'].includes(usuario.role)
+      ? <Chat />
+      : <Navigate to="/login" replace />
+  }
+/>
+
+{/* CHAT MOVIL */}
+
+<Route
+  path="/mobile/chat"
+  element={
+    usuario && usuario.role === 'usuario'
+      ? <Chat />
+      : <Navigate to="/mobile/login" replace />
+  }
+/>
+
 {/* Solicitudes de administradores y verificadores */}
 <Route
   path="/solicitudes"
@@ -108,6 +133,15 @@ const App: React.FC = () => {
     ) : (
       <Navigate to="/login" replace />
     )
+  }
+/>
+
+<Route
+  path="/publicaciones-pendientes"
+  element={
+    usuario && usuario.role === 'admin'
+      ? <PublicacionesPendientes />
+      : <Navigate to="/login" replace />
   }
 />
 

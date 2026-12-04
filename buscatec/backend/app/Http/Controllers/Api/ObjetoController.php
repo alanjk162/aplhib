@@ -12,13 +12,12 @@ class ObjetoController extends Controller
 {
     // Mostrar todos los objetos publicados
     public function index()
-    {
-        $objetos = Objeto::with('usuario:id,name')
-            ->latest()
-            ->get();
-
-        return response()->json($objetos);
-    }
+{
+    return Objeto::with('usuario:id,name')
+        ->where('estado_aprobacion', 'Aprobada')
+        ->latest()
+        ->get();
+}
 
     // Publicar un objeto perdido o encontrado
     public function store(Request $request)
@@ -89,6 +88,9 @@ class ObjetoController extends Controller
                     'user_id' => $request->user()->id,
                     'numero_publicacion' => $siguienteNumero,
                     'estado' => 'Publicado',
+                    'estado_aprobacion' => $request->user()->role === 'admin'
+    ? 'Aprobada'
+    : 'Pendiente',
                 ]);
 
             });
@@ -119,11 +121,19 @@ class ObjetoController extends Controller
 
     // Ver detalles de un objeto
     public function show(Objeto $objeto)
-    {
-        return response()->json(
-            $objeto->load('usuario:id,name')
-        );
+{
+    if ($objeto->estado_aprobacion !== 'Aprobada') {
+
+        return response()->json([
+            'mensaje' => 'Publicación no disponible.'
+        ], 404);
+
     }
+
+    return response()->json(
+        $objeto->load('usuario:id,name')
+    );
+}
 
     // Eliminar una publicación
     public function destroy(Request $request, Objeto $objeto)
@@ -304,5 +314,91 @@ public function misPublicaciones(Request $request)
         ->get();
 
     return response()->json($objetos);
+}
+
+public function pendientes(Request $request)
+{
+    if ($request->user()->role !== 'admin') {
+
+        return response()->json([
+            'mensaje' => 'Acceso no autorizado.'
+        ], 403);
+
+    }
+
+    return Objeto::with('usuario:id,name,email')
+        ->where('estado_aprobacion', 'Pendiente')
+        ->latest()
+        ->get();
+}
+
+public function revisarPublicacion(
+    Request $request,
+    Objeto $objeto
+) {
+    $usuario = $request->user();
+
+    if ($usuario->role !== 'admin') {
+
+        return response()->json([
+            'mensaje' => 'Solo el administrador puede revisar publicaciones.'
+        ], 403);
+
+    }
+
+    $datos = $request->validate([
+
+        'estado_aprobacion' => 'required|in:Aprobada,Rechazada',
+
+        'motivo_rechazo' => 'nullable|required_if:estado_aprobacion,Rechazada|string|max:2000',
+
+    ]);
+
+    return DB::transaction(function () use (
+        $datos,
+        $usuario,
+        $objeto
+    ) {
+
+        $objeto = Objeto::lockForUpdate()
+            ->findOrFail($objeto->id);
+
+        if ($objeto->estado_aprobacion !== 'Pendiente') {
+
+            return response()->json([
+                'mensaje' => 'Esta publicación ya fue revisada.'
+            ], 422);
+
+        }
+
+        $objeto->update([
+
+            'estado_aprobacion' => $datos['estado_aprobacion'],
+
+            'motivo_rechazo' =>
+                $datos['estado_aprobacion'] === 'Rechazada'
+                ? $datos['motivo_rechazo']
+                : null,
+
+            'revisado_por' => $usuario->id,
+
+            'fecha_aprobacion' =>
+                $datos['estado_aprobacion'] === 'Aprobada'
+                ? now()
+                : null,
+
+        ]);
+
+        return response()->json([
+
+            'mensaje' => $datos['estado_aprobacion'] === 'Aprobada'
+                ? 'Publicación aprobada correctamente.'
+                : 'Publicación rechazada correctamente.',
+
+            'objeto' => $objeto,
+
+        ]);
+
+    });
 }
 }

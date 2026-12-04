@@ -8,12 +8,10 @@ import {
 
 import {
   compassOutline,
-  locationOutline,
   refreshOutline
 } from 'ionicons/icons';
 
 import { Motion } from '@capacitor/motion';
-import { Geolocation } from '@capacitor/geolocation';
 import { Capacitor } from '@capacitor/core';
 
 import type {
@@ -22,15 +20,7 @@ import type {
 
 import './OrientacionObjeto.css';
 
-interface Props {
-  latitud: number;
-  longitud: number;
-}
-
-const OrientacionObjeto: React.FC<Props> = ({
-  latitud,
-  longitud
-}) => {
+const OrientacionObjeto: React.FC = () => {
 
   const [activo, setActivo] = useState(false);
   const [iniciando, setIniciando] = useState(false);
@@ -43,9 +33,6 @@ const OrientacionObjeto: React.FC<Props> = ({
     z: 0
   });
 
-  const [distancia, setDistancia] =
-    useState<number | null>(null);
-
   const [mensaje, setMensaje] = useState('');
 
   const listener =
@@ -53,86 +40,7 @@ const OrientacionObjeto: React.FC<Props> = ({
 
   const angulo = useRef(0);
 
-  // CALCULAR DISTANCIA MEDIANTE HAVERSINE
-
-  const calcularDistancia = (
-    lat1: number,
-    lon1: number,
-    lat2: number,
-    lon2: number
-  ) => {
-
-    const radioTierra = 6371000;
-
-    const radianes = (valor: number) =>
-      valor * Math.PI / 180;
-
-    const diferenciaLatitud =
-      radianes(lat2 - lat1);
-
-    const diferenciaLongitud =
-      radianes(lon2 - lon1);
-
-    const a =
-      Math.sin(diferenciaLatitud / 2) ** 2 +
-      Math.cos(radianes(lat1)) *
-      Math.cos(radianes(lat2)) *
-      Math.sin(diferenciaLongitud / 2) ** 2;
-
-    return radioTierra * 2 *
-      Math.asin(Math.sqrt(Math.min(1, a)));
-  };
-
-  // CONSULTAR DISTANCIA CON GPS
-
-  const obtenerDistancia = async () => {
-
-    try {
-
-      let permisos =
-        await Geolocation.checkPermissions();
-
-      if (
-        permisos.location !== 'granted' &&
-        permisos.coarseLocation !== 'granted'
-      ) {
-        permisos =
-          await Geolocation.requestPermissions();
-      }
-
-      if (
-        permisos.location !== 'granted' &&
-        permisos.coarseLocation !== 'granted'
-      ) {
-        setMensaje('Permiso de ubicación denegado.');
-        return;
-      }
-
-      const posicion =
-        await Geolocation.getCurrentPosition({
-          enableHighAccuracy: true,
-          timeout: 20000
-        });
-
-      const resultado = calcularDistancia(
-        posicion.coords.latitude,
-        posicion.coords.longitude,
-        latitud,
-        longitud
-      );
-
-      setDistancia(resultado);
-
-    } catch (error) {
-
-      console.error(error);
-
-      setMensaje(
-        'No se pudo calcular la distancia.'
-      );
-
-    }
-  };
+  const montado = useRef(true);
 
   // ACTIVAR GIROSCOPIO
 
@@ -141,9 +49,11 @@ const OrientacionObjeto: React.FC<Props> = ({
     if (listener.current || iniciando) return;
 
     if (!Capacitor.isNativePlatform()) {
+
       setMensaje(
         'Utiliza la aplicación instalada en tu teléfono.'
       );
+
       return;
     }
 
@@ -152,7 +62,11 @@ const OrientacionObjeto: React.FC<Props> = ({
     try {
 
       if (typeof DeviceMotionEvent === 'undefined') {
-        setMensaje('Sensor de movimiento no disponible.');
+
+        setMensaje(
+          'Sensor de movimiento no disponible.'
+        );
+
         return;
       }
 
@@ -169,25 +83,22 @@ const OrientacionObjeto: React.FC<Props> = ({
           await movimiento.requestPermission();
 
         if (permiso !== 'granted') {
-          setMensaje('Permiso de movimiento denegado.');
+
+          setMensaje(
+            'Permiso de movimiento denegado.'
+          );
+
           return;
         }
       }
 
       let ultimaLectura = performance.now();
 
-      listener.current =
-        await Motion.addListener('accel', (evento) => {
+      const sensor = await Motion.addListener(
+        'accel',
+        (evento) => {
 
           const giro = evento.rotationRate;
-
-          if (!giro || document.hidden) return;
-
-          const { alpha, beta, gamma } = giro;
-
-          if (![alpha, beta, gamma].every(Number.isFinite)) {
-            return;
-          }
 
           const ahora = performance.now();
 
@@ -198,19 +109,41 @@ const OrientacionObjeto: React.FC<Props> = ({
 
           ultimaLectura = ahora;
 
+          if (!montado.current || !giro || document.hidden) {
+            return;
+          }
+
+          const { alpha, beta, gamma } = giro;
+
+          if (
+            ![alpha, beta, gamma].every(Number.isFinite)
+          ) {
+            return;
+          }
+
           // Velocidad angular de los tres ejes
+
           setEjes({
             x: beta,
             y: gamma,
             z: alpha
           });
 
-          // Calcular rotación relativa
+          // Rotación relativa del dispositivo
+
           angulo.current += alpha * segundos;
 
           setRotacion(angulo.current);
 
-        });
+        }
+      );
+
+      if (!montado.current) {
+        await sensor.remove();
+        return;
+      }
+
+      listener.current = sensor;
 
       setActivo(true);
 
@@ -218,18 +151,22 @@ const OrientacionObjeto: React.FC<Props> = ({
 
       console.error(error);
 
-      setMensaje(
-        'No se pudo activar el giroscopio.'
-      );
+      if (montado.current) {
+        setMensaje(
+          'No se pudo activar el giroscopio.'
+        );
+      }
 
     } finally {
 
-      setIniciando(false);
+      if (montado.current) {
+        setIniciando(false);
+      }
 
     }
   };
 
-  // DESACTIVAR SENSOR
+  // DESACTIVAR GIROSCOPIO
 
   const detenerSensor = async () => {
 
@@ -242,7 +179,16 @@ const OrientacionObjeto: React.FC<Props> = ({
     }
 
     setActivo(false);
+
+    setEjes({
+      x: 0,
+      y: 0,
+      z: 0
+    });
+
   };
+
+  // REINICIAR ORIENTACIÓN
 
   const reiniciarOrientacion = () => {
 
@@ -256,9 +202,16 @@ const OrientacionObjeto: React.FC<Props> = ({
 
   useEffect(() => {
 
+    montado.current = true;
+
     return () => {
+
+      montado.current = false;
+
       void listener.current?.remove();
+
       listener.current = null;
+
     };
 
   }, []);
@@ -286,7 +239,9 @@ const OrientacionObjeto: React.FC<Props> = ({
       </div>
 
       <p className="orientacion-grados">
+
         {((rotacion % 360 + 360) % 360).toFixed(0)}°
+
       </p>
 
       <div className="orientacion-ejes">
@@ -318,9 +273,11 @@ const OrientacionObjeto: React.FC<Props> = ({
             : activarSensor
         }
       >
+
         {activo
           ? 'Desactivar giroscopio'
           : 'Activar giroscopio'}
+
       </IonButton>
 
       <IonButton
@@ -338,32 +295,6 @@ const OrientacionObjeto: React.FC<Props> = ({
 
       </IonButton>
 
-      <div className="orientacion-distancia">
-
-        <IonIcon icon={locationOutline} />
-
-        <h3>Distancia al lugar del reporte</h3>
-
-        <strong>
-
-          {distancia === null
-            ? 'Sin calcular'
-            : distancia >= 1000
-              ? `${(distancia / 1000).toFixed(2)} km`
-              : `${distancia.toFixed(0)} metros`}
-
-        </strong>
-
-        <IonButton
-          expand="block"
-          fill="outline"
-          onClick={obtenerDistancia}
-        >
-          Calcular distancia GPS
-        </IonButton>
-
-      </div>
-
       <small>
         La orientación es relativa al movimiento del
         dispositivo. No representa una brújula geográfica.
@@ -379,6 +310,7 @@ const OrientacionObjeto: React.FC<Props> = ({
     </div>
 
   );
+
 };
 
 export default OrientacionObjeto;

@@ -1,0 +1,356 @@
+.chat-contenido {
+  --background: #ffffff;
+  --color: #172033;
+}
+
+.chat-contacto {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+  text-align: left;
+  color: #172033;
+  cursor: pointer;
+}
+
+.chat-contacto:hover {
+  background: #f1f5f9;
+}
+
+.chat-avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-contacto-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-contacto-info strong {
+  display: block;
+  color: #172033;
+  font-size: 16px;
+}
+
+.chat-contacto-info small {
+  color: #475569;
+  font-size: 12px;
+}
+
+.chat-contacto-info p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 5px 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chat-contacto-datos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  color: #475569;
+}
+
+.chat-no-leidos {
+  background: #2563eb;
+  color: white;
+  border-radius: 20px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chat-vacio {
+  text-align: center;
+  padding: 60px 25px;
+  color: #475569;
+}
+
+.chat-vacio ion-icon {
+  font-size: 70px;
+  color: #2563eb;
+}
+
+.chat-fondo {
+  --background: #f1f5f9;
+}
+
+.chat-mensajes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.chat-burbuja {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+
+.chat-burbuja p {
+  margin: 0 0 5px;
+  font-size: 15px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.chat-burbuja.propio {
+  align-self: flex-end;
+  background: #2563eb;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-burbuja.recibido {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #172033;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-hora {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+.chat-hora ion-icon {
+  font-size: 16px;
+}
+
+.chat-escribir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  padding: 10px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+.chat-escribir ion-input {
+  --background: #f1f5f9;
+  --color: #172033;
+  --placeholder-color: #64748b;
+  --placeholder-opacity: 1;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  border-radius: 24px;
+}
+
+.chat-escribir ion-button {
+  --border-radius: 50%;
+  height: 44px;
+  width: 44px;
+}
+
+/* ===================================
+   MEJORAS VISUALES DEL CHAT
+=================================== */
+
+/* Fondo de la conversación */
+
+.chat-fondo {
+  --background: #eef2f7;
+  --color: #172033;
+}
+
+.chat-mensajes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 16px;
+}
+
+/* Diseño de las burbujas */
+
+.chat-burbuja {
+  max-width: 78%;
+  min-width: 100px;
+  padding: 12px 16px;
+  border-radius: 20px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 2px 5px #0000000a;
+}
+
+/* Mensajes enviados */
+
+.chat-burbuja.propio {
+  align-self: flex-end;
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+  );
+  color: #ffffff;
+  border-bottom-right-radius: 5px;
+}
+
+/* Texto blanco obligatorio */
+
+.chat-burbuja.propio p {
+  color: #ffffff !important;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+/* Mensajes recibidos */
+
+.chat-burbuja.recibido {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #172033;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 5px;
+}
+
+.chat-burbuja.recibido p {
+  color: #172033 !important;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+/* Texto de los mensajes */
+
+.chat-burbuja p {
+  margin: 0 0 7px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* Hora de los mensajes */
+
+.chat-hora {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  opacity: 1;
+}
+
+.chat-burbuja.propio .chat-hora {
+  color: #dbeafe !important;
+}
+
+.chat-burbuja.recibido .chat-hora {
+  color: #64748b !important;
+}
+
+.chat-hora ion-icon {
+  font-size: 17px;
+}
+
+/* Barra para escribir mensajes */
+
+.chat-escribir {
+  background: #ffffff;
+  padding: 12px;
+  padding-bottom: calc(
+    12px + env(safe-area-inset-bottom)
+  );
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Campo de escritura */
+
+.chat-escribir ion-input {
+  --background: #f1f5f9;
+  --color: #172033;
+  --placeholder-color: #64748b;
+  --placeholder-opacity: 1;
+  --padding-start: 16px;
+  --padding-end: 16px;
+
+  background: #f1f5f9;
+  border-radius: 25px;
+  min-height: 46px;
+  font-size: 15px;
+}
+
+/* Botón para enviar */
+
+.chat-escribir ion-button {
+  --background: #2563eb;
+  --color: #ffffff;
+  --border-radius: 50%;
+  --padding-start: 0;
+  --padding-end: 0;
+  --box-shadow: none;
+
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.chat-escribir ion-button ion-icon {
+  font-size: 22px;
+  color: #ffffff;
+}
+
+/* Buscador de conversaciones */
+
+.chat-contenido ion-searchbar {
+  --background: #f1f5f9;
+  --color: #172033;
+  --placeholder-color: #64748b;
+  --placeholder-opacity: 1;
+  --icon-color: #2563eb;
+  --clear-button-color: #475569;
+  --border-radius: 24px;
+  --box-shadow: none;
+
+  padding: 12px 16px;
+}
+
+/* Lista de conversaciones */
+
+.chat-contacto {
+  padding: 18px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.chat-contacto:hover {
+  background: #eff6ff;
+}
+
+.chat-contacto-info strong {
+  color: #172033 !important;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.chat-contacto-info p {
+  color: #475569 !important;
+  font-size: 14px;
+}
+
+.chat-contacto-info small {
+  color: #64748b !important;
+}

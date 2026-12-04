@@ -57,6 +57,9 @@ interface Publicacion {
   solicitudes_count: number;
   solicitudes_pendientes_count: number;
   solicitudes_aprobadas_count: number;
+  estado_aprobacion?: 'Pendiente' | 'Aprobada' | 'Rechazada';
+motivo_rechazo?: string | null;
+
 }
 
 interface RespuestaRecibida {
@@ -399,6 +402,42 @@ const MobileMisPublicaciones: React.FC = () => {
                 <IonCardContent>
 
                   <p>{objeto.descripcion}</p>
+
+                  <div className="estado-revision">
+
+  <strong>Estado de aprobación</strong>
+
+  <span
+    className={`revision-etiqueta ${
+      (objeto.estado_aprobacion ?? 'Pendiente').toLowerCase()
+    }`}
+  >
+    {objeto.estado_aprobacion ?? 'Pendiente'}
+  </span>
+
+  {objeto.estado_aprobacion === 'Pendiente' && (
+    <p>
+      Tu publicación está siendo revisada
+      por el administrador.
+    </p>
+  )}
+
+  {objeto.estado_aprobacion === 'Aprobada' && (
+    <p>
+      Tu publicación ya es visible para
+      los demás estudiantes.
+    </p>
+  )}
+
+  {objeto.estado_aprobacion === 'Rechazada' && (
+    <p>
+      <strong>Motivo: </strong>
+      {objeto.motivo_rechazo ||
+        'No se especificó un motivo.'}
+    </p>
+  )}
+
+</div>
 
                   <p>
 

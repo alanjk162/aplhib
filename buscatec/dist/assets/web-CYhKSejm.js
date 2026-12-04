@@ -1,0 +1,1 @@
+import{t as e}from"./index-BjoH419X.js";var t=class extends e{constructor(){super(),this.registerWindowListener(`devicemotion`,`accel`),this.registerWindowListener(`deviceorientation`,`orientation`)}};export{t as MotionWeb};

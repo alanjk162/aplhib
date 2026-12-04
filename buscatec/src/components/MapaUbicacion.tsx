@@ -15,7 +15,8 @@ export interface Coordenadas {
 
 interface Props {
   coordenadas: Coordenadas | null;
-  onChange: (coordenadas: Coordenadas) => void;
+  onChange?: (coordenadas: Coordenadas) => void;
+  soloLectura?: boolean;
 }
 
 const icono = L.icon({
@@ -29,7 +30,8 @@ const icono = L.icon({
 
 const MapaUbicacion: React.FC<Props> = ({
   coordenadas,
-  onChange
+  onChange,
+  soloLectura = false
 }) => {
 
   const contenedor = useRef<HTMLDivElement>(null);
@@ -65,16 +67,17 @@ const MapaUbicacion: React.FC<Props> = ({
       }
     ).addTo(instancia);
 
-    // Seleccionar ubicación tocando el mapa
     instancia.on('click', (evento: L.LeafletMouseEvent) => {
 
-      cambio.current({
-        latitud: evento.latlng.lat,
-        longitud: evento.latlng.lng,
-        precision_gps: null
-      });
+  if (soloLectura) return;
 
-    });
+  cambio.current?.({
+    latitud: evento.latlng.lat,
+    longitud: evento.latlng.lng,
+    precision_gps: null
+  });
+
+});
 
     const observador = new ResizeObserver(() => {
       instancia.invalidateSize();
@@ -119,7 +122,7 @@ const MapaUbicacion: React.FC<Props> = ({
 
       marcador.current = L.marker(posicion, {
         icon: icono,
-        draggable: true
+        draggable:  !soloLectura
       }).addTo(mapa.current);
 
       // Permitir mover el marcador
@@ -129,7 +132,7 @@ const MapaUbicacion: React.FC<Props> = ({
 
         if (!punto) return;
 
-        cambio.current({
+        cambio.current?.({
           latitud: punto.lat,
           longitud: punto.lng,
           precision_gps: null

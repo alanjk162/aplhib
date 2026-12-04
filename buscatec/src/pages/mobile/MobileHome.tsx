@@ -42,6 +42,7 @@ import {
   phonePortraitOutline,
   albumsOutline,
   compassOutline,
+  chatbubblesOutline,
 checkmarkCircleOutline
 } from 'ionicons/icons';
 
@@ -624,24 +625,28 @@ const enviarSolicitud = async () => {
 
           </IonButton>
 
-          <IonButton
-            expand="block"
-            fill="outline"
-            color="light"
-            onClick={() =>
-              navigate('/mobile/solicitudes')
-            }
-          >
+          {/* MIS SOLICITUDES */}
 
-            <IonIcon
-              slot="start"
-              icon={clipboardOutline}
-            />
+<IonButton
+  expand="block"
+  fill="outline"
+  color="light"
+  onClick={() =>
+    navigate('/mobile/solicitudes')
+  }
+>
+  <IonIcon
+    slot="start"
+    icon={clipboardOutline}
+  />
 
-            Mis solicitudes
+  Mis solicitudes
 
-          </IonButton>
-          <IonButton
+</IonButton>
+
+{/* MIS PUBLICACIONES */}
+
+<IonButton
   expand="block"
   fill="outline"
   color="light"
@@ -649,7 +654,6 @@ const enviarSolicitud = async () => {
     navigate('/mobile/mis-publicaciones')
   }
 >
-
   <IonIcon
     slot="start"
     icon={albumsOutline}
@@ -659,7 +663,26 @@ const enviarSolicitud = async () => {
 
 </IonButton>
 
-        </section>
+{/* MENSAJES */}
+
+<IonButton
+  expand="block"
+  fill="outline"
+  color="light"
+  onClick={() =>
+    navigate('/mobile/chat')
+  }
+>
+  <IonIcon
+    slot="start"
+    icon={chatbubblesOutline}
+  />
+
+  Mensajes
+
+</IonButton>
+
+</section>
 
 <div className="sensor-movimiento">
 
@@ -1078,37 +1101,75 @@ const enviarSolicitud = async () => {
   </div>
 
 )}
-            <IonTextarea
-              label="Información de la solicitud"
-              labelPlacement="stacked"
-              fill="outline"
-              autoGrow
-              maxlength={2000}
-              value={descripcionSolicitud}
-              placeholder="Escribe aquí los detalles..."
-              onIonInput={(e) =>
-                setDescripcionSolicitud(
-                  e.detail.value || ''
-                )
-              }
-            />
+           {objetoSeleccionado && (
 
-            <IonButton
-              expand="block"
-              className="ion-margin-top"
-              disabled={enviando}
-              onClick={enviarSolicitud}
-            >
+  <div className="solicitud-mapa">
 
-              {enviando
-                ? 'Enviando...'
-                : 'Enviar solicitud'}
+    <h3>
+      {objetoSeleccionado.tipo === 'Encontrado'
+        ? 'Lugar donde se encontró'
+        : 'Última ubicación reportada'}
+    </h3>
 
-            </IonButton>
+    <p className="solicitud-mapa-texto">
+      {objetoSeleccionado.ubicacion}
+    </p>
 
-          </IonContent>
+    {objetoSeleccionado.latitud != null &&
+     objetoSeleccionado.longitud != null ? (
 
-        </IonModal>
+      <MapaUbicacion
+        soloLectura={true}
+        coordenadas={{
+          latitud: Number(objetoSeleccionado.latitud),
+          longitud: Number(objetoSeleccionado.longitud)
+        }}
+      />
+
+    ) : (
+
+      <p className="ubicacion-no-disponible">
+        Esta publicación no tiene una ubicación
+        registrada en el mapa.
+      </p>
+
+    )}
+
+  </div>
+
+)}
+
+<IonTextarea
+  label="Información de la solicitud"
+  labelPlacement="stacked"
+  fill="outline"
+  autoGrow
+  maxlength={2000}
+  value={descripcionSolicitud}
+  placeholder="Escribe aquí los detalles..."
+  onIonInput={(e) =>
+    setDescripcionSolicitud(
+      e.detail.value || ''
+    )
+  }
+/>
+
+<IonButton
+  expand="block"
+  className="ion-margin-top"
+  disabled={enviando}
+  onClick={enviarSolicitud}
+>
+
+  {enviando
+    ? 'Enviando...'
+    : 'Enviar solicitud'}
+
+</IonButton>
+
+</IonContent>
+
+</IonModal>
         
         <IonModal
   isOpen={objetoOrientacion !== null}
@@ -1120,7 +1181,7 @@ const enviarSolicitud = async () => {
     <IonToolbar color="primary">
 
       <IonTitle>
-        Ubicación del objeto
+        Giroscopio 
       </IonTitle>
 
       <IonButtons slot="end">
@@ -1150,8 +1211,7 @@ const enviarSolicitud = async () => {
       objetoOrientacion.longitud != null && (
 
         <OrientacionObjeto
-          latitud={Number(objetoOrientacion.latitud)}
-          longitud={Number(objetoOrientacion.longitud)}
+         
         />
 
     )}

@@ -441,29 +441,30 @@ const [obteniendoGPS, setObteniendoGPS] =
             />
 
             <IonSelect
-              label="Categoría"
-              labelPlacement="stacked"
-              fill="outline"
-              value={categoria}
-              onIonChange={(e) => {
-                setCategoria(e.detail.value);
-                setCoincidencias([]);
-              }}
-            >
+  className="selector-categoria"
+  label="Categoría"
+  labelPlacement="stacked"
+  placeholder="Selecciona una categoría"
+  value={categoria}
+  interface="alert"
+  interfaceOptions={{
+    header: 'Selecciona una categoría',
+    cssClass: 'alerta-categorias'
+  }}
+  onIonChange={(e) => setCategoria(e.detail.value)}
+>
+  <IonSelectOption value="Electrónicos">
+    Electrónicos
+  </IonSelectOption>
 
-              <IonSelectOption value="Electrónicos">
-                Electrónicos
-              </IonSelectOption>
+  <IonSelectOption value="Escolares">
+    Escolares
+  </IonSelectOption>
 
-              <IonSelectOption value="Escolares">
-                Escolares
-              </IonSelectOption>
-
-              <IonSelectOption value="Accesorios">
-                Accesorios
-              </IonSelectOption>
-
-            </IonSelect>
+  <IonSelectOption value="Accesorios">
+    Accesorios
+  </IonSelectOption>
+</IonSelect>
 
             <IonTextarea
               label="Descripción"

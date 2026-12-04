@@ -1,0 +1,92 @@
+.revision-resumen {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+  color: #1e3a8a;
+}
+
+.revision-resumen ion-icon {
+  font-size: 42px;
+}
+
+.revision-resumen h2 {
+  font-size: 32px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.revision-resumen p {
+  margin: 5px 0;
+}
+
+.revision-card {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #0000000a;
+}
+
+.revision-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.revision-encabezado h2 {
+  font-size: 21px;
+  font-weight: 700;
+  color: #172033;
+}
+
+.revision-pendiente {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.revision-card p {
+  color: #334155;
+  line-height: 1.6;
+}
+
+.revision-acciones {
+  display: flex;
+  gap: 10px;
+}
+
+.revision-acciones ion-button {
+  flex: 1;
+}
+
+.revision-card .buscatec-mapa {
+  width: 100%;
+  height: 280px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 15px 0;
+  z-index: 0;
+}
+
+.revision-vacia {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--ion-text-color);
+}
+
+.revision-vacia ion-icon {
+  font-size: 65px;
+  color: #16a34a;
+}
